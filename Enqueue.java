@@ -1,0 +1,37 @@
+class Queue {
+  private int front, rear, maxSize;
+  private int[] arr;
+
+  public Queue(int maxSize) {
+    this.front = 0;
+    this.rear = -1;
+    this.maxSize = maxSize;
+    arr = new int[this.maxSize];
+  }
+
+  public boolean isFull() {
+    return (rear == maxSize-1);
+  }
+
+  public boolean enqueue(int data) {
+    if(isFull()) return false;
+    arr[++rear] = data;
+    return true;
+  }
+}
+
+public class Enqueue {
+  public static void main(String[] args) {
+    Queue q1 = new Queue(4);
+    if(q1.enqueue(4)) System.out.println("element added successfully");
+    else System.out.println("The queue is full cannot add elements");
+    if(q1.enqueue(5)) System.out.println("element added successfully");
+    else System.out.println("The queue is full cannot add elements");
+    if(q1.enqueue(6)) System.out.println("element added successfully");
+    else System.out.println("The queue is full cannot add elements");
+    if(q1.enqueue(7)) System.out.println("element added successfully");
+    else System.out.println("The queue is full cannot add elements");
+    if(q1.enqueue(8)) System.out.println("element added successfully");
+    else System.out.println("The queue is full cannot add elements");
+  }
+}
